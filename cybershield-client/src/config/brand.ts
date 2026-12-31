@@ -41,6 +41,5 @@ export const navLinks: NavLink[] = [
   { title: "Services", href: "/services" },
   { title: "About", href: "/about" },
   { title: "Portfolio", href: "/portfolio" },
-  { title: "Careers", href: "/careers" },
   { title: "Contact", href: "/contact" },
 ];
