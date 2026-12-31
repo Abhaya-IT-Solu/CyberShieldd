@@ -13,7 +13,6 @@ import {
   IndianRupee,
   ArrowRight,
   ArrowLeft,
-  Sparkles,
   Filter
 } from 'lucide-react';
 
@@ -74,207 +73,21 @@ const JobsListing = () => {
   const [selectedType, setSelectedType] = useState('All');
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
 
-  // Sample jobs data
-  const jobs: Job[] = [
-    {
-      id: 1,
-      title: 'Full Stack Developer',
-      department: 'Engineering',
-      location: 'Remote',
-      type: 'Full-time',
-      salary: 'Competitive',
-      description: 'We are looking for a Full Stack Developer to join our engineering team. You will work on building scalable web applications and contribute to our core products.',
-      requirements: [
-        'Experience in web development',
-        'Strong proficiency in React, Node.js, and TypeScript',
-        'Experience with cloud platforms (AWS/Azure)',
-        'Excellent problem-solving skills'
-      ],
-      responsibilities: [
-        'Design and develop new features for our web applications',
-        'Collaborate with cross-functional teams',
-        'Write clean, maintainable code',
-        'Participate in code reviews and mentor junior developers'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 2,
-      title: 'IT Support Specialist',
-      department: 'Support',
-      location: 'Remote',
-      type: 'Full-time',
-      salary: 'Competitive',
-      description: 'Join our support team to help clients resolve technical issues and maintain smooth IT operations.',
-      requirements: [
-        'IT support experience',
-        'Strong knowledge of Windows and Linux systems',
-        'Excellent communication skills',
-        'CompTIA A+ certification preferred'
-      ],
-      responsibilities: [
-        'Provide technical support to clients',
-        'Troubleshoot hardware and software issues',
-        'Document support tickets and solutions',
-        'Maintain IT infrastructure'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 3,
-      title: 'DevOps Engineer',
-      department: 'Engineering',
-      location: 'India',
-      type: 'Full-time',
-      salary: '6.8 LPA',
-      description: 'We need a skilled DevOps Engineer to optimize our infrastructure and deployment processes.',
-      requirements: [
-        '3+ years of DevOps experience',
-        'Proficiency in Docker, Kubernetes, and CI/CD',
-        'Experience with infrastructure as code (Terraform)',
-        'Strong scripting skills (Python, Bash)'
-      ],
-      responsibilities: [
-        'Manage cloud infrastructure and deployments',
-        'Implement CI/CD pipelines',
-        'Monitor system performance and reliability',
-        'Automate operational processes'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 7,
-      title: 'Software Engineer Intern',
-      department: 'Engineering',
-      location: 'Remote',
-      type: 'Internship',
-      salary: '20,000/month',
-      description: 'Join our engineering team as a Software Engineer Intern and gain hands-on experience building real-world applications. This is a great opportunity to learn from experienced developers and contribute to meaningful projects.',
-      requirements: [
-        'Currently pursuing a degree in Computer Science or related field',
-        'Basic knowledge of programming languages (JavaScript, Python, or Java)',
-        'Understanding of data structures and algorithms',
-        'Strong willingness to learn and collaborate'
-      ],
-      responsibilities: [
-        'Assist in developing and testing software features',
-        'Write clean, well-documented code',
-        'Participate in team meetings and code reviews',
-        'Learn industry best practices and development workflows'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 4,
-      title: 'Cybersecurity Analyst',
-      department: 'Security',
-      location: 'Remote',
-      type: 'Contract',
-      salary: 'Competitive',
-      description: 'Protect our systems and clients from security threats as a Cybersecurity Analyst.',
-      requirements: [
-        '3+ years in cybersecurity',
-        'Knowledge of security frameworks (NIST, ISO 27001)',
-        'Experience with SIEM tools',
-        'Security certifications (CISSP, CEH) preferred'
-      ],
-      responsibilities: [
-        'Monitor security alerts and incidents',
-        'Conduct vulnerability assessments',
-        'Implement security best practices',
-        'Develop security policies and procedures'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 5,
-      title: 'UI/UX Designer',
-      department: 'Design',
-      location: 'India',
-      type: 'Full-time',
-      salary: 'Competitive',
-      description: 'Create beautiful and intuitive user experiences for our products and client projects.',
-      requirements: [
-        '4+ years of UI/UX design experience',
-        'Proficiency in Figma and Adobe Creative Suite',
-        'Strong portfolio demonstrating design skills',
-        'Understanding of front-end development'
-      ],
-      responsibilities: [
-        'Design user interfaces and experiences',
-        'Create wireframes and prototypes',
-        'Conduct user research and testing',
-        'Collaborate with developers and stakeholders'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 6,
-      title: 'Project Manager',
-      department: 'Management',
-      location: 'Remote, India',
-      type: 'Full-time',
-      salary: 'Competitive',
-      description: 'Lead IT projects from conception to delivery while managing client relationships.',
-      requirements: [
-        '5+ years of project management experience',
-        'PMP or Agile certification',
-        'Strong leadership and communication skills',
-        'Experience with project management tools'
-      ],
-      responsibilities: [
-        'Plan and execute IT projects',
-        'Manage project budgets and timelines',
-        'Coordinate with internal teams and clients',
-        'Track project progress and report to stakeholders'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 8,
-      title: 'UI/UX Intern',
-      department: 'Design',
-      location: 'Hybrid',
-      type: 'Internship',
-      salary: 'Competitive',
-      description: 'We are seeking a creative UI/UX Intern to help design intuitive and visually appealing user interfaces. You will work closely with our design team to create wireframes, prototypes, and contribute to our design system.',
-      requirements: [
-        'Currently pursuing a degree in Design, HCI, or related field',
-        'Familiarity with design tools like Figma, Sketch, or Adobe XD',
-        'Basic understanding of UI/UX principles',
-        'Strong portfolio showcasing design projects (academic or personal)'
-      ],
-      responsibilities: [
-        'Create wireframes and mockups for web and mobile applications',
-        'Assist in user research and usability testing',
-        'Collaborate with developers to implement designs',
-        'Contribute to the company design system and style guides'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    },
-    {
-      id: 9,
-      title: "Founder's Office Analyst - Intern",
-      department: 'Management',
-      location: 'On-site',
-      type: 'Internship',
-      salary: 'Competitive',
-      description: 'Work directly with the founding team as a Founder\'s Office Analyst Intern. This unique role offers exposure to strategic decision-making, business operations, and cross-functional projects in a fast-paced startup environment.',
-      requirements: [
-        'Currently pursuing a degree in Business, Management, or related field',
-        'Strong analytical and problem-solving skills',
-        'Excellent communication and presentation abilities',
-        'Proficiency in Microsoft Office and Google Suite'
-      ],
-      responsibilities: [
-        'Support strategic initiatives and business planning',
-        'Conduct market research and competitive analysis',
-        'Prepare reports and presentations for leadership',
-        'Coordinate cross-functional projects and track key metrics'
-      ],
-      applyLink: 'https://docs.google.com/forms/d/1FKdFGLCmGqihsw6epa97onhwnVM1Say4vLLCcqSk1q0/edit'
-    }
-  ];
+  // Sample job format:
+  // const sampleJob: Job = {
+  //   id: 1,
+  //   title: 'Job Title',
+  //   department: 'Engineering',
+  //   location: 'Remote',
+  //   type: 'Full-time',
+  //   salary: 'Competitive',
+  //   description: 'Brief description of the role.',
+  //   requirements: ['Requirement 1', 'Requirement 2'],
+  //   responsibilities: ['Responsibility 1', 'Responsibility 2'],
+  //   applyLink: 'https://example.com/application'
+  // };
+
+  const jobs: Job[] = [];
 
   const departments = ['All', ...Array.from(new Set(jobs.map(job => job.department)))];
   const types = ['All', ...Array.from(new Set(jobs.map(job => job.type)))];
@@ -335,8 +148,8 @@ const JobsListing = () => {
             className="flex justify-center gap-8 sm:gap-16 flex-wrap"
           >
             {[
-              { value: `${jobs.length}+`, label: 'Open Positions' },
-              { value: '5+', label: 'Departments' },
+              { value: `${jobs.length}`, label: 'Open Positions' },
+              { value: `${new Set(jobs.map(job => job.department)).size}`, label: 'Departments' },
               { value: '100%', label: 'Remote Friendly' },
             ].map((stat, index) => (
               <div key={index} className="text-center">
@@ -500,8 +313,8 @@ const JobsListing = () => {
                     <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4">
                       <Search className="w-6 h-6 text-gray-500" />
                     </div>
-                    <p className="text-gray-400 text-lg mb-2">No positions found</p>
-                    <p className="text-gray-600 text-sm">Try adjusting your search or filters</p>
+                    <p className="text-gray-400 text-lg mb-2">No open positions</p>
+                    <p className="text-gray-600 text-sm">Check back soon for new opportunities</p>
                   </motion.div>
                 )}
               </motion.div>
